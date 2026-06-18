@@ -1,7 +1,7 @@
 import React from 'react'
 import { useClaim } from '../store.jsx'
-import { CDT } from '../data.js'
-import { money, claimTotal } from '../utils.js'
+import { CDT, ALL_CODES } from '../data.js'
+import { money, codesTotal } from '../utils.js'
 
 const UPPER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
 const LOWER = [32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17]
@@ -18,7 +18,7 @@ function Tooth({ t }) {
 }
 
 export default function Chart() {
-  const { state, advance } = useClaim()
+  const { advance } = useClaim()
   return (
     <>
       <div className="stage-h">
@@ -38,7 +38,7 @@ export default function Chart() {
         <div className="arch-lab">Lower arch</div>
         <div className="arch">{LOWER.map((t) => <Tooth key={t} t={t} />)}</div>
         <div className="legend">
-          <span><i style={{ background: 'var(--gold)' }} />Tooth #14 — crown + build-up</span>
+          <span><i style={{ background: 'var(--gold)' }} />Tooth #14 — crown + build-up (needs x-ray + narrative)</span>
           <span><i style={{ background: 'var(--green-d)' }} />Full-mouth preventive (exam, FMX, cleaning)</span>
         </div>
       </div>
@@ -50,19 +50,19 @@ export default function Chart() {
             <tr><th>Code</th><th>Tooth</th><th>Description</th><th>Category</th><th className="num">Fee</th><th>Status</th></tr>
           </thead>
           <tbody>
-            {state.lines.map((l, i) => (
-              <tr key={i}>
-                <td><b>{l.code}</b></td>
-                <td>{l.tooth || '—'}</td>
-                <td>{CDT[l.code].d}</td>
-                <td><span className={'pill ' + CDT[l.code].cat}>{CDT[l.code].cat === 'prev' ? 'Preventive' : 'Major'}</span></td>
-                <td className="num">{money(CDT[l.code].fee)}</td>
+            {ALL_CODES.map((c) => (
+              <tr key={c}>
+                <td><b>{c}</b></td>
+                <td>{CDT[c].tooth || '—'}</td>
+                <td>{CDT[c].d}</td>
+                <td><span className={'pill ' + CDT[c].cat}>{CDT[c].cat === 'prev' ? 'Preventive' : 'Major'}</span></td>
+                <td className="num">{money(CDT[c].fee)}</td>
                 <td><span className="cstat C">C</span></td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr><td colSpan={4}>Total fee</td><td className="num">{money(claimTotal(state.lines))}</td><td /></tr>
+            <tr><td colSpan={4}>Total fee</td><td className="num">{money(codesTotal(ALL_CODES))}</td><td /></tr>
           </tfoot>
         </table>
       </div>

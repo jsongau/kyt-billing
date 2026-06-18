@@ -1,7 +1,7 @@
 import React from 'react'
 import { useClaim } from '../store.jsx'
-import { CDT, PATIENT, SUB, PROV } from '../data.js'
-import { money, claimTotal } from '../utils.js'
+import { CDT, PATIENT, SUB, PROV, PAYERS, requiresPrimaryInfo } from '../data.js'
+import { money, codesTotal } from '../utils.js'
 
 function KV({ k, v, green }) {
   return (
@@ -13,25 +13,36 @@ function KV({ k, v, green }) {
 }
 
 export default function ClaimForm() {
-  const { state, update, go, advance } = useClaim()
-
-  const toggleMissing = (t) => {
-    const m = state.missing.includes(t)
-      ? state.missing.filter((x) => x !== t)
-      : [...state.missing, t]
-    update({ missing: m })
-  }
+  const { state, activeClaim, update, go, advance } = useClaim()
+  const payer = PAYERS.find((p) => p.name === state.payer)
+  const needPrimary = requiresPrimaryInfo(state.payer)
 
   return (
     <>
       <div className="stage-h">
         <div className="e">Step 3 · Claim form (ADA 2019 / 837D)</div>
-        <h2>The full dental claim — built from the chart</h2>
+        <h2>{activeClaim.label}</h2>
         <p>
           Every field the payer needs, pre-filled. This is the ADA claim you used to fill in iDentalSoft + Vyne —
           now it maps straight to Stedi's 837D.
         </p>
-        <div className="replaces">Replaces: iDentalSoft "Claim Info" + Vyne ADA form → maps to <b>Stedi 837D JSON</b></div>
+      </div>
+
+      <div className="card">
+        <div className="card-h">Payer</div>
+        <div className="field" style={{ maxWidth: 360, marginBottom: 0 }}>
+          <span className="l">Insurance carrier</span>
+          <select value={state.payer} onChange={(e) => update({ payer: e.target.value })}>
+            {PAYERS.map((p) => <option key={p.name}>{p.name}</option>)}
+          </select>
+        </div>
+        {needPrimary && (
+          <div className="warn-banner" style={{ marginTop: 12 }}>
+            ⚠ <b>{state.payer}</b> requires the <b>primary subscriber's full information</b> (name, DOB, member ID) on the
+            claim — not just the patient. Confirm the subscriber block below is complete before submitting, or the
+            carrier will reject it.
+          </div>
+        )}
       </div>
 
       <div className="grid2">
@@ -43,11 +54,13 @@ export default function ClaimForm() {
           <KV k="Address" v={PATIENT.addr} />
           <KV k="Chart #" v={PATIENT.chart} />
         </div>
-        <div className="card">
-          <div className="card-h">Insurance / subscriber</div>
-          <KV k="Payer" v={`${SUB.payer} (${SUB.type})`} />
-          <KV k="Payer ID (Stedi)" v={SUB.payerId} />
+        <div className={'card' + (needPrimary ? ' card-flag' : '')}>
+          <div className="card-h">Primary subscriber {needPrimary && <span className="req-tag">required by {state.payer}</span>}</div>
+          <KV k="Payer" v={`${state.payer}`} />
+          <KV k="Payer ID (Stedi)" v={payer ? payer.id : '—'} />
           <KV k="Relationship" v={SUB.rel} />
+          <KV k="Subscriber name" v={SUB.name} />
+          <KV k="Subscriber DOB" v={SUB.dob} />
           <KV k="Member ID" v={SUB.memberId} />
           <KV k="Group #" v={SUB.group} />
         </div>
@@ -57,7 +70,6 @@ export default function ClaimForm() {
           <KV k="NPI" v={PROV.billNpi} />
           <KV k="Tax ID" v={PROV.tin} />
           <KV k="Taxonomy" v={PROV.taxonomy} />
-          <KV k="Address" v={PROV.addr} />
         </div>
         <div className="card">
           <div className="card-h">Rendering provider</div>
@@ -70,46 +82,24 @@ export default function ClaimForm() {
       </div>
 
       <div className="card">
-        <div className="card-h">Treatment details</div>
+        <div className="card-h">Treatment details — {activeClaim.label}</div>
         <table className="tbl">
           <thead>
-            <tr>
-              <th>#</th><th>Proc date</th><th>Area / quad</th><th>Tooth</th><th>Surface</th>
-              <th>Code</th><th>Qty</th><th>Description</th><th className="num">Fee</th>
-            </tr>
+            <tr><th>#</th><th>Proc date</th><th>Tooth</th><th>Code</th><th>Qty</th><th>Description</th><th className="num">Fee</th></tr>
           </thead>
           <tbody>
-            {state.lines.map((l, i) => (
-              <tr key={i}>
-                <td>{i + 1}</td><td>06/18/2026</td><td>{l.area || '—'}</td>
-                <td>{l.tooth || '—'}</td><td>{l.surface || '—'}</td>
-                <td><b>{l.code}</b></td><td>{l.qty}</td><td>{CDT[l.code].d}</td>
-                <td className="num">{money(CDT[l.code].fee)}</td>
+            {activeClaim.codes.map((c, i) => (
+              <tr key={c}>
+                <td>{i + 1}</td><td>06/18/2026</td><td>{CDT[c].tooth || '—'}</td>
+                <td><b>{c}</b></td><td>1</td><td>{CDT[c].d}</td>
+                <td className="num">{money(CDT[c].fee)}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr><td colSpan={8}>Total fee</td><td className="num">{money(claimTotal(state.lines))}</td></tr>
+            <tr><td colSpan={6}>Total fee</td><td className="num">{money(codesTotal(activeClaim.codes))}</td></tr>
           </tfoot>
         </table>
-      </div>
-
-      <div className="card">
-        <div className="card-h">Missing teeth (click to mark — affects missing-tooth clause)</div>
-        <div className="mt-grid">
-          {Array.from({ length: 32 }, (_, i) => i + 1).map((t) => (
-            <button
-              key={t}
-              className={'mt' + (state.missing.includes(t) ? ' on' : '')}
-              onClick={() => toggleMissing(t)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-        <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 9 }}>
-          None marked missing — no missing-tooth-clause conflict for the #14 crown (tooth is being restored, not replaced).
-        </div>
       </div>
 
       <div className="nav-row">

@@ -172,4 +172,38 @@ button{font-family:inherit;cursor:pointer}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#04140d;font-weight:700;padding:12px 22px;border-radius:999px;font-size:13.5px;z-index:60;box-shadow:0 14px 36px rgba(0,0,0,.4)}
 .toast.info{background:var(--cyan);color:#04161a}
 
+/* payer warning banner */
+.warn-banner{font-size:13px;line-height:1.5;color:#f0d9a8;background:var(--gold-dim);border:1px solid #5a4719;border-left:3px solid var(--gold);border-radius:9px;padding:12px 15px}
+.warn-banner b{color:var(--gold)}
+.card-flag{border-color:#5a4719;box-shadow:0 0 0 1px var(--gold-dim) inset}
+.req-tag{font-size:10px;font-weight:700;color:var(--gold);background:var(--gold-dim);border-radius:5px;padding:2px 7px;margin-left:8px;text-transform:none;letter-spacing:0}
+
+/* split recommendation */
+.split-rec{background:linear-gradient(180deg,var(--gold-dim),var(--panel));border:1px solid #5a4719;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.split-rec-h{font-weight:800;font-size:15px;color:var(--gold);margin-bottom:8px}
+.split-rec p{margin:0 0 8px;font-size:13.5px;color:var(--text2);line-height:1.55}
+.split-rec b{color:var(--text)}
+.split-note{font-size:13px;color:var(--text2);background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:9px;padding:12px 15px;margin-bottom:16px;line-height:1.5}
+.split-note b{color:var(--green)}
+
+/* status pills */
+.spill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.spill.ok{color:var(--green);background:var(--green-dim)}
+.spill.bad{color:var(--pink);background:var(--red-dim)}
+.spill.warn{color:var(--gold);background:var(--gold-dim)}
+.spill.muted{color:var(--text2);background:var(--panel3)}
+
+/* ready-to-bill doc tags */
+.tagdoc{font-size:11px;font-weight:700;color:var(--gold);background:var(--gold-dim);border-radius:6px;padding:2px 8px}
+.tagok{font-size:11px;font-weight:700;color:var(--green);background:var(--green-dim);border-radius:6px;padding:2px 8px}
+
+/* track cards */
+.track-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.track-title{font-weight:700;font-size:15px}
+.track-sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-family:ui-monospace,monospace}
+.track-tab{font-size:12px;color:var(--text2);margin-top:8px}.track-tab b{color:var(--cyan)}
+.tl li.bad-step .c{background:var(--red);border-color:var(--red)}
+.track-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.track-hint{font-size:12.5px}.track-hint.ok{color:var(--green)}.track-hint.bad{color:var(--pink)}
+
 @media(max-width:860px){.app{grid-template-columns:1fr}.side{display:none}}

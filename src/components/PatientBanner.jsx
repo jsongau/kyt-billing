@@ -1,7 +1,9 @@
 import React from 'react'
-import { PATIENT, SUB } from '../data.js'
+import { PATIENT } from '../data.js'
+import { useClaim } from '../store.jsx'
 
 export default function PatientBanner() {
+  const { state } = useClaim()
   const initials = PATIENT.name.split(' ').map((n) => n[0]).join('')
   return (
     <div className="pat-banner">
@@ -11,7 +13,7 @@ export default function PatientBanner() {
           {PATIENT.name} <span className="new">NEW PATIENT</span>
         </div>
         <div className="mt">
-          DOB {PATIENT.dob} · {SUB.payer} {SUB.type} · DOS 06/18/2026
+          DOB {PATIENT.dob} · {state.payer} · DOS 06/18/2026
         </div>
       </div>
     </div>
