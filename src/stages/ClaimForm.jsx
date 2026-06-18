@@ -1,6 +1,6 @@
 import React from 'react'
 import { useClaim } from '../store.jsx'
-import { CDT, PATIENT, SUB, PROV, PAYERS, requiresPrimaryInfo } from '../data.js'
+import { CDT, PATIENT, SUB, PROV, PAYERS, DOCTORS, requiresPrimaryInfo } from '../data.js'
 import { money, codesTotal, fmtDOS } from '../utils.js'
 
 // Rough up-front estimate: preventive covered 100%, major covered 50%.
@@ -24,6 +24,10 @@ export default function ClaimForm() {
   const { state, activeClaim, update, go, advance } = useClaim()
   const payer = PAYERS.find((p) => p.name === state.payer)
   const needPrimary = requiresPrimaryInfo(state.payer)
+  const pickDoctor = (name) => {
+    const doc = DOCTORS.find((dd) => dd.name === name) || DOCTORS[0]
+    update({ provider: doc.name, providerNpi: doc.npi })
+  }
 
   return (
     <>
@@ -81,7 +85,12 @@ export default function ClaimForm() {
         </div>
         <div className="card">
           <div className="card-h">Rendering provider</div>
-          <KV k="Name" v={state.provider} />
+          <div className="kv">
+            <span className="k">Name</span>
+            <select className="kv-select" value={state.provider} onChange={(e) => pickDoctor(e.target.value)}>
+              {DOCTORS.map((dd) => <option key={dd.name}>{dd.name}</option>)}
+            </select>
+          </div>
           <KV k="NPI" v={state.providerNpi} />
           <KV k="Date of service" v={fmtDOS(state.dos)} />
           <KV k="Place of service" v="11 — Office" />

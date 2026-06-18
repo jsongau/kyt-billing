@@ -256,7 +256,18 @@ button{font-family:inherit;cursor:pointer}
 .kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
 .kpi .kb{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .kpi .kv{font-weight:800;font-size:22px;margin-top:5px}
-.kpi .kv.gold{color:var(--gold)}.kpi .kv.cyan{color:var(--cyan)}.kpi .kv.neg{color:var(--pink)}
+.kpi .kv.gold{color:var(--gold)}.kpi .kv.cyan{color:var(--cyan)}.kpi .kv.neg{color:var(--pink)}.kpi .kv.green{color:var(--green)}
+
+/* AR date filter */
+.ar-filter{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.ar-filter .field{margin:0}
+.ar-filter .field input{min-width:150px}
+.ar-quick{display:flex;gap:7px}
+.ar-print{margin-left:auto}
+
+/* editable provider select inside a KV row */
+.kv-select{background:var(--panel2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;font-weight:600;padding:5px 9px;text-align:right;max-width:200px}
+.kv-select:focus{outline:none;border-color:#3a4d6b}
 @media(max-width:760px){.ar-aging{grid-template-columns:1fr 1fr}.ar-kpis{grid-template-columns:1fr 1fr}}
 
 /* invoice (light, print-friendly) */

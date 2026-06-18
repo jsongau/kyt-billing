@@ -110,15 +110,18 @@ export const ATT_TYPES = [
 
 export const ATT_FILES = ['PA_tooth14_preop.jpg', 'BW_right_posterior.jpg', 'perio_chart.pdf', 'primary_EOB.pdf']
 
-// Practice-wide billing dashboard mock ledger (one row per recent visit).
-// balance = patientPending + insurancePending. Aged by ageDays.
-export const DASHBOARD_PATIENTS = [
-  { name: 'Sarah Mitchell',  patientId: 799, dos: '2026-06-18', provider: 'Isaac Sun, DDS',    charges: 204000, patientPending: 0,      insurancePending: 106500, ageDays: 0 },
-  { name: 'Peter Chugay',    patientId: 800, dos: '2026-05-14', provider: 'Isaac Sun, DDS',    charges: 231230, patientPending: 111230, insurancePending: 0,      ageDays: 35 },
-  { name: 'Marcus Webb',     patientId: 781, dos: '2026-04-10', provider: 'Andy Cheong, DDS',  charges: 25000,  patientPending: 0,      insurancePending: 25000,  ageDays: 69 },
-  { name: 'Lena Pham',       patientId: 812, dos: '2026-06-12', provider: 'Tony Montana, DDS', charges: 140000, patientPending: 0,      insurancePending: 0,      ageDays: 6 },
-  { name: 'Karima Mograbi',  patientId: 744, dos: '2026-03-09', provider: 'Rice Gumball, DDS', charges: 165000, patientPending: 80000,  insurancePending: 25000,  ageDays: 101 },
-  { name: 'Bryan Dang',      patientId: 805, dos: '2026-06-05', provider: 'Isaac Sun, DDS',    charges: 22000,  patientPending: 0,      insurancePending: 0,      ageDays: 13 },
+// Practice-wide billing dashboard mock ledger (anonymized — patient IDs only).
+// charges = insurancePaid + patientPaid + insurancePending + patientPending (ignoring write-offs).
+// balance (outstanding) = insurancePending + patientPending. Aging computed from dos.
+export const DASHBOARD_LEDGER = [
+  { patientId: 799, dos: '2026-06-18', provider: 'Isaac Sun, DDS',    charges: 204000, insurancePaid: 0,     patientPaid: 82500, insurancePending: 106500, patientPending: 0 },
+  { patientId: 820, dos: '2026-06-16', provider: 'Andy Cheong, DDS',  charges: 55000,  insurancePaid: 38000, patientPaid: 17000, insurancePending: 0,      patientPending: 0 },
+  { patientId: 812, dos: '2026-06-12', provider: 'Tony Montana, DDS', charges: 140000, insurancePaid: 70000, patientPaid: 70000, insurancePending: 0,      patientPending: 0 },
+  { patientId: 805, dos: '2026-06-05', provider: 'Isaac Sun, DDS',    charges: 22000,  insurancePaid: 22000, patientPaid: 0,     insurancePending: 0,      patientPending: 0 },
+  { patientId: 800, dos: '2026-05-14', provider: 'Isaac Sun, DDS',    charges: 231230, insurancePaid: 0,     patientPaid: 60000, insurancePending: 0,      patientPending: 111230 },
+  { patientId: 781, dos: '2026-04-10', provider: 'Andy Cheong, DDS',  charges: 25000,  insurancePaid: 0,     patientPaid: 0,     insurancePending: 25000,  patientPending: 0 },
+  { patientId: 744, dos: '2026-03-09', provider: 'Rice Gumball, DDS', charges: 165000, insurancePaid: 60000, patientPaid: 0,     insurancePending: 25000,  patientPending: 80000 },
+  { patientId: 777, dos: '2026-02-20', provider: 'Isaac Sun, DDS',    charges: 90000,  insurancePaid: 45000, patientPaid: 30000, insurancePending: 0,      patientPending: 15000 },
 ]
 
 // Claim status vocabulary (mirrors iDentalSoft tabs + Stedi acks)

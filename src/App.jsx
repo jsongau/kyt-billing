@@ -50,7 +50,7 @@ function Shell() {
                 <button className="hbtn" onClick={() => setShowInvoice(true)}>🖨 Invoice</button>
                 <button className="hbtn reset" onClick={onReset}>↺ Reset</button>
               </div>
-              <PatientBanner />
+              {!isDashboard && <PatientBanner />}
             </div>
           </div>
           {isDashboard ? (
