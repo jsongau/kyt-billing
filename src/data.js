@@ -50,24 +50,40 @@ export function requiresPrimaryInfo(payerName) {
   return false
 }
 
-// Per-claim mock 835 remittances, keyed by claim kind
+// Per-claim mock 835 remittances, keyed by claim kind.
+// Each line: { code, billed, allowed, insPaid, writeoff, deductible, patient, adj }
+// Identity per line: allowed = insPaid + writeoff(0 here is contractual) ... we track:
+//   billed  = office fee
+//   allowed = PPO-negotiated amount (billed - writeoff)
+//   insPaid = what insurance paid
+//   patient = patient responsibility (deductible + coinsurance)
+// Preventive = 100% coverage, patient $0.
 export const ERA_PREVENTIVE = {
   payer: 'GUARDIAN LIFE INSURANCE CO', check: '06/26/2026', trace: 'STDI-2398812',
   lines: [
-    ['D0150', 11000, 11000, ''],
-    ['D0210', 13000, 13000, ''],
-    ['D1110', 15000, 15000, ''],
+    { code: 'D0150', billed: 11000, allowed: 11000, insPaid: 11000, writeoff: 0, deductible: 0, patient: 0, adj: '' },
+    { code: 'D0210', billed: 13000, allowed: 13000, insPaid: 13000, writeoff: 0, deductible: 0, patient: 0, adj: '' },
+    { code: 'D1110', billed: 15000, allowed: 15000, insPaid: 15000, writeoff: 0, deductible: 0, patient: 0, adj: '' },
   ],
-  deductible: 0,
 }
+// Major = 50% coverage on crowns. $50 deductible applied to the build-up.
+//  D2950: billed $350, allowed $300 (write-off $50). Deductible $50, then 50% -> ins $125, patient $175.
+//  D2740: billed $1,300, allowed $1,100 (write-off $200). 50% -> ins $550, patient $550.
+//  Major patient responsibility = $175 + $550 = $725.
 export const ERA_MAJOR = {
   payer: 'GUARDIAN LIFE INSURANCE CO', check: '07/02/2026', trace: 'STDI-2401140',
   lines: [
-    ['D2950', 35000, 12500, 'CO-45'],
-    ['D2740', 130000, 55000, 'CO-45'],
+    { code: 'D2950', billed: 35000, allowed: 30000, insPaid: 12500, writeoff: 5000, deductible: 5000, patient: 17500, adj: 'CO-45' },
+    { code: 'D2740', billed: 130000, allowed: 110000, insPaid: 55000, writeoff: 20000, deductible: 0, patient: 55000, adj: 'CO-45' },
   ],
-  deductible: 5000,
 }
+
+// What the office estimated + collected from the patient at the time of service.
+// The treatment-plan estimate used a rough 50% of the crown fee ($1,650 x 50% = $825),
+// so the office collected $825 up front. The 835 later shows the patient truly owes $725
+// (because the PPO write-offs lowered the allowed amount) -> the patient OVERPAID by $100.
+export const PATIENT_ESTIMATE = 82500   // estimated patient portion shown on the treatment plan
+export const DEFAULT_COLLECTED = 82500  // amount actually collected at the visit (editable)
 
 export const STAGES = [
   'Chart', 'Ready to Bill', 'Claim Form', 'Documents', 'Pre-Flight',

@@ -206,4 +206,30 @@ button{font-family:inherit;cursor:pointer}
 .track-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .track-hint{font-size:12.5px}.track-hint.ok{color:var(--green)}.track-hint.bad{color:var(--pink)}
 
+/* claim-form estimate row */
+.est-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-soft);font-size:12.5px;color:var(--text2)}
+.est-row .est-note{color:var(--muted);font-size:11.5px}
+
+/* ERA reconciliation block */
+.recon{border-radius:14px;padding:18px 20px;margin-bottom:16px;border:1px solid var(--border)}
+.recon-over{background:linear-gradient(180deg,var(--gold-dim),var(--panel));border-color:#5a4719}
+.recon-under{background:linear-gradient(180deg,var(--red-dim),var(--panel));border-color:#5a2420}
+.recon-ok{background:linear-gradient(180deg,var(--green-dim),var(--panel));border-color:#1c5440}
+.recon-h{font-size:15px;font-weight:800;margin-bottom:6px}
+.recon-sub{font-size:12.5px;color:var(--text2);line-height:1.5;margin:0 0 14px}.recon-sub b{color:var(--text)}
+.recon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.recon-cell{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:13px 14px}
+.recon-cell .rb{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.recon-cell .rv{font-weight:800;font-size:20px;margin-top:4px;display:flex;align-items:center;gap:2px}
+.recon-cell .rv.gold{color:var(--gold)}
+.recon-cell .rn{font-size:10.5px;color:var(--muted);margin-top:3px}
+.recon-cell.result.over{border-color:var(--gold)}.recon-cell.result.over .rv{color:var(--gold)}
+.recon-cell.result.under{border-color:var(--red)}.recon-cell.result.under .rv{color:var(--pink)}
+.recon-cell.result.ok{border-color:var(--green)}.recon-cell.result.ok .rv{color:var(--green)}
+.recon-input{width:90px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:18px;font-weight:800;padding:3px 8px;font-family:inherit}
+.recon-input:focus{outline:none;border-color:#3a4d6b}
+.recon-cell .dollar{color:var(--muted);font-size:15px}
+.recon-action{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--text)}
+@media(max-width:760px){.recon-grid{grid-template-columns:1fr 1fr}}
+
 @media(max-width:860px){.app{grid-template-columns:1fr}.side{display:none}}

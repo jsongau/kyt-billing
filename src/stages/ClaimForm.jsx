@@ -3,6 +3,14 @@ import { useClaim } from '../store.jsx'
 import { CDT, PATIENT, SUB, PROV, PAYERS, requiresPrimaryInfo } from '../data.js'
 import { money, codesTotal } from '../utils.js'
 
+// Rough up-front estimate: preventive covered 100%, major covered 50%.
+function estimate(codes) {
+  let ins = 0
+  codes.forEach((c) => { ins += CDT[c].cat === 'prev' ? CDT[c].fee : Math.round(CDT[c].fee * 0.5) })
+  const total = codesTotal(codes)
+  return { total, ins, patient: total - ins }
+}
+
 function KV({ k, v, green }) {
   return (
     <div className="kv">
@@ -100,6 +108,17 @@ export default function ClaimForm() {
             <tr><td colSpan={6}>Total fee</td><td className="num">{money(codesTotal(activeClaim.codes))}</td></tr>
           </tfoot>
         </table>
+        {(() => {
+          const est = estimate(activeClaim.codes)
+          return (
+            <div className="est-row">
+              <span>Estimate (preventive 100% · crowns 50%):</span>
+              <span>Est. insurance <b style={{ color: 'var(--green)' }}>~{money(est.ins)}</b></span>
+              <span>Est. patient portion <b style={{ color: 'var(--gold)' }}>~{money(est.patient)}</b></span>
+              <span className="est-note">collect this up front → reconciled against the 835 later</span>
+            </div>
+          )
+        })()}
       </div>
 
       <div className="nav-row">

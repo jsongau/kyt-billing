@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react'
-import { ALL_CODES, PREVENTIVE_CODES, MAJOR_CODES, STATUS } from './data.js'
+import { ALL_CODES, PREVENTIVE_CODES, MAJOR_CODES, STATUS, DEFAULT_COLLECTED } from './data.js'
 
 const KEY = 'kyt:billing:app:v2'
 
@@ -19,6 +19,7 @@ function freshState() {
     claims: [newClaim('full', 'Full visit — 5 procedures', ALL_CODES, 'full')],
     activeId: 'full',
     missing: [],
+    collected: DEFAULT_COLLECTED, // amount collected from patient at the visit
   }
 }
 
