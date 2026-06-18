@@ -24,10 +24,23 @@ export const SUB = {
   memberId: 'GRD884120773', group: '00471992',
 }
 
+// Billing entity (the practice)
 export const PROV = {
-  rendering: 'Isaac Sun, DDS', renderNpi: '1417403395',
   billing: 'Isaac J Sun INC', billNpi: '1801777859', tin: '33-4876001', taxonomy: '1223G0001X',
   addr: '11180 Warner Ave #251, Fountain Valley, CA 92708',
+  practice: 'KYT Dental Services', phone: '(714) 555-0188',
+}
+
+// Rendering providers the office can bill under
+export const DOCTORS = [
+  { name: 'Isaac Sun, DDS', npi: '1417403395' },
+  { name: 'Andy Cheong, DDS', npi: '1538291746' },
+  { name: 'Tony Montana, DDS', npi: '1629384750' },
+  { name: 'Rice Gumball, DDS', npi: '1740582937' },
+]
+
+export function todayISO() {
+  return new Date().toISOString().slice(0, 10)
 }
 
 // Payers the office bills, with their Stedi IDs
@@ -96,6 +109,17 @@ export const ATT_TYPES = [
 ]
 
 export const ATT_FILES = ['PA_tooth14_preop.jpg', 'BW_right_posterior.jpg', 'perio_chart.pdf', 'primary_EOB.pdf']
+
+// Practice-wide billing dashboard mock ledger (one row per recent visit).
+// balance = patientPending + insurancePending. Aged by ageDays.
+export const DASHBOARD_PATIENTS = [
+  { name: 'Sarah Mitchell',  patientId: 799, dos: '2026-06-18', provider: 'Isaac Sun, DDS',    charges: 204000, patientPending: 0,      insurancePending: 106500, ageDays: 0 },
+  { name: 'Peter Chugay',    patientId: 800, dos: '2026-05-14', provider: 'Isaac Sun, DDS',    charges: 231230, patientPending: 111230, insurancePending: 0,      ageDays: 35 },
+  { name: 'Marcus Webb',     patientId: 781, dos: '2026-04-10', provider: 'Andy Cheong, DDS',  charges: 25000,  patientPending: 0,      insurancePending: 25000,  ageDays: 69 },
+  { name: 'Lena Pham',       patientId: 812, dos: '2026-06-12', provider: 'Tony Montana, DDS', charges: 140000, patientPending: 0,      insurancePending: 0,      ageDays: 6 },
+  { name: 'Karima Mograbi',  patientId: 744, dos: '2026-03-09', provider: 'Rice Gumball, DDS', charges: 165000, patientPending: 80000,  insurancePending: 25000,  ageDays: 101 },
+  { name: 'Bryan Dang',      patientId: 805, dos: '2026-06-05', provider: 'Isaac Sun, DDS',    charges: 22000,  patientPending: 0,      insurancePending: 0,      ageDays: 13 },
+]
 
 // Claim status vocabulary (mirrors iDentalSoft tabs + Stedi acks)
 export const STATUS = {

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useClaim } from '../store.jsx'
 import { CDT, PATIENT, SUB, PROV, PAYERS, requiresPrimaryInfo } from '../data.js'
-import { money, codesTotal } from '../utils.js'
+import { money, codesTotal, fmtDOS } from '../utils.js'
 
 // Rough up-front estimate: preventive covered 100%, major covered 50%.
 function estimate(codes) {
@@ -81,11 +81,11 @@ export default function ClaimForm() {
         </div>
         <div className="card">
           <div className="card-h">Rendering provider</div>
-          <KV k="Name" v={PROV.rendering} />
-          <KV k="NPI" v={PROV.renderNpi} />
+          <KV k="Name" v={state.provider} />
+          <KV k="NPI" v={state.providerNpi} />
+          <KV k="Date of service" v={fmtDOS(state.dos)} />
           <KV k="Place of service" v="11 — Office" />
           <KV k="Transmission" v="Stedi 837D (electronic)" green />
-          <KV k="Claim frequency" v="1 — Original" />
         </div>
       </div>
 
@@ -98,7 +98,7 @@ export default function ClaimForm() {
           <tbody>
             {activeClaim.codes.map((c, i) => (
               <tr key={c}>
-                <td>{i + 1}</td><td>06/18/2026</td><td>{CDT[c].tooth || '—'}</td>
+                <td>{i + 1}</td><td>{fmtDOS(state.dos)}</td><td>{CDT[c].tooth || '—'}</td>
                 <td><b>{c}</b></td><td>1</td><td>{CDT[c].d}</td>
                 <td className="num">{money(CDT[c].fee)}</td>
               </tr>

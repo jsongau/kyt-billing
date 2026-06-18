@@ -12,6 +12,13 @@ export function dialColor(score) {
   return score >= 100 ? 'var(--green)' : score >= 50 ? 'var(--gold)' : 'var(--red)'
 }
 
+// YYYY-MM-DD -> MM/DD/YYYY for display
+export function fmtDOS(iso) {
+  if (!iso) return ''
+  const [y, m, d] = iso.split('-')
+  return `${m}/${d}/${y}`
+}
+
 // Color class for a status pill
 export function statusClass(status) {
   switch (status) {

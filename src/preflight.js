@@ -20,7 +20,7 @@ export function preflight(claim, payerName) {
   }
 
   push('pass', 'Billing + rendering provider, NPI, Tax ID present')
-  push('pass', 'Date of service valid (06/18/2026)')
+  push('pass', 'Date of service present and valid')
   push('pass', `${claim.codes.length} procedure line(s) with fees (${money(codesTotal(claim.codes))})`)
 
   const needsTooth = claim.codes.filter((c) => CDT[c].tooth)

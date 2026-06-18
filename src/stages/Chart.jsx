@@ -1,6 +1,6 @@
 import React from 'react'
 import { useClaim } from '../store.jsx'
-import { CDT, ALL_CODES } from '../data.js'
+import { CDT, ALL_CODES, DOCTORS, todayISO } from '../data.js'
 import { money, codesTotal } from '../utils.js'
 
 const UPPER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
@@ -18,7 +18,13 @@ function Tooth({ t }) {
 }
 
 export default function Chart() {
-  const { advance } = useClaim()
+  const { state, update, advance } = useClaim()
+
+  const pickDoctor = (name) => {
+    const doc = DOCTORS.find((dd) => dd.name === name) || DOCTORS[0]
+    update({ provider: doc.name, providerNpi: doc.npi })
+  }
+
   return (
     <>
       <div className="stage-h">
@@ -29,6 +35,29 @@ export default function Chart() {
           build-up on tooth #14. When the provider marks the ADA codes complete, KYT OS drafts the claim automatically.
         </p>
         <div className="replaces">Replaces: iDentalSoft chart + treatment plan → now feeds <b>KYT OS Ready to Bill</b></div>
+      </div>
+
+      <div className="card">
+        <div className="card-h">Visit setup</div>
+        <div className="visit-setup">
+          <div className="field">
+            <span className="l">Date of service</span>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <input type="date" value={state.dos} onChange={(e) => update({ dos: e.target.value })} />
+              <button className="btn btn-ghost btn-sm" onClick={() => update({ dos: todayISO() })}>Today</button>
+            </div>
+          </div>
+          <div className="field">
+            <span className="l">Rendering doctor</span>
+            <select value={state.provider} onChange={(e) => pickDoctor(e.target.value)}>
+              {DOCTORS.map((dd) => <option key={dd.name}>{dd.name}</option>)}
+            </select>
+          </div>
+          <div className="field">
+            <span className="l">NPI</span>
+            <input value={state.providerNpi} readOnly />
+          </div>
+        </div>
       </div>
 
       <div className="card">

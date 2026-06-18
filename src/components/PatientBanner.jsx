@@ -1,6 +1,7 @@
 import React from 'react'
 import { PATIENT } from '../data.js'
 import { useClaim } from '../store.jsx'
+import { fmtDOS } from '../utils.js'
 
 export default function PatientBanner() {
   const { state } = useClaim()
@@ -13,7 +14,7 @@ export default function PatientBanner() {
           {PATIENT.name} <span className="new">NEW PATIENT</span>
         </div>
         <div className="mt">
-          DOB {PATIENT.dob} · {state.payer} · DOS 06/18/2026
+          DOB {PATIENT.dob} · {state.payer} · DOS {fmtDOS(state.dos)}
         </div>
       </div>
     </div>

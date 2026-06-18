@@ -232,4 +232,63 @@ button{font-family:inherit;cursor:pointer}
 .recon-action{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--text)}
 @media(max-width:760px){.recon-grid{grid-template-columns:1fr 1fr}}
 
+/* header actions */
+.head-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.head-actions{display:flex;gap:8px}
+.hbtn{background:var(--panel);border:1px solid var(--border);color:var(--text2);font-size:12.5px;font-weight:600;border-radius:9px;padding:8px 13px}
+.hbtn:hover{border-color:#3a4d6b;color:var(--text)}
+.hbtn.reset{color:var(--pink)}.hbtn.reset:hover{border-color:#5a2420}
+
+/* visit setup */
+.visit-setup{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.visit-setup .field{margin:0}
+@media(max-width:700px){.visit-setup{grid-template-columns:1fr}}
+
+/* AR dashboard */
+.ar-aging{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ar-cell{background:var(--panel);padding:14px 16px}
+.ar-cell.total{background:var(--panel2)}
+.ar-cell .ab{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ar-cell .av{font-weight:800;font-size:18px;margin-top:4px}
+.ar-cell .av.neg{color:var(--pink)}
+.ar-cell.total .av{color:var(--green)}
+.ar-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi .kb{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kpi .kv{font-weight:800;font-size:22px;margin-top:5px}
+.kpi .kv.gold{color:var(--gold)}.kpi .kv.cyan{color:var(--cyan)}.kpi .kv.neg{color:var(--pink)}
+@media(max-width:760px){.ar-aging{grid-template-columns:1fr 1fr}.ar-kpis{grid-template-columns:1fr 1fr}}
+
+/* invoice (light, print-friendly) */
+.invoice-scrim{position:fixed;inset:0;background:rgba(4,7,12,.72);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;z-index:80;padding:40px 20px;overflow:auto}
+.invoice{background:#fff;color:#1a2230;width:100%;max-width:720px;border-radius:12px;padding:34px 38px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.inv-actions{display:flex;gap:8px;justify-content:flex-end;margin-bottom:18px}
+.inv-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #1a2230;padding-bottom:16px}
+.inv-practice{font-size:19px;font-weight:800;color:#16a065}
+.inv-sub{font-size:12px;color:#5a6675}
+.inv-meta{text-align:right;font-size:12.5px;color:#1a2230}
+.inv-title{font-size:15px;font-weight:800;letter-spacing:.06em;margin-bottom:6px}
+.inv-bill{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;margin:16px 0}
+.inv-lbl{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#8290a0;margin-bottom:2px}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.inv-tbl th{text-align:left;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:#5a6675;border-bottom:1.5px solid #1a2230;padding:7px 8px}
+.inv-tbl td{padding:8px;border-bottom:1px solid #e2e7ee}
+.inv-tbl .r{text-align:right}
+.inv-tbl tfoot td{font-weight:800;border-top:1.5px solid #1a2230;border-bottom:0}
+.inv-summary{margin-top:18px;margin-left:auto;max-width:380px}
+.inv-line{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.inv-line.paid{color:#16a065;font-weight:600}
+.inv-line.total{border-top:1.5px solid #1a2230;margin-top:6px;padding-top:9px;font-weight:800;font-size:15px}
+.inv-line.pending{color:#b07a16;font-weight:700;border-top:1px dashed #c7ad6a;margin-top:4px;padding-top:8px}
+.inv-note{margin-top:20px;font-size:12px;color:#3a4756;background:#f5f7fa;border:1px solid #e2e7ee;border-radius:9px;padding:13px 15px;line-height:1.55}
+.inv-foot{margin-top:16px;font-size:11.5px;color:#8290a0;text-align:center}
+
+@media print {
+  body{background:#fff}
+  .app,.toast{display:none !important}
+  .invoice-scrim{position:static;background:#fff;padding:0;display:block;overflow:visible}
+  .invoice{box-shadow:none;max-width:none;border-radius:0;padding:0}
+  .no-print{display:none !important}
+}
+
 @media(max-width:860px){.app{grid-template-columns:1fr}.side{display:none}}

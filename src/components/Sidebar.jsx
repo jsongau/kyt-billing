@@ -1,8 +1,10 @@
 import React from 'react'
+import { useClaim } from '../store.jsx'
 
-const STATIONS = ['Dashboard', 'Patients', 'Insurance', 'Schedule', 'HR', 'Training', 'Inventory', 'Account']
+const OTHER_STATIONS = ['Patients', 'Schedule', 'HR', 'Training', 'Inventory', 'Account']
 
 export default function Sidebar() {
+  const { view, setView } = useClaim()
   return (
     <aside className="side">
       <div className="side-top">
@@ -15,11 +17,14 @@ export default function Sidebar() {
         <div className="meta">Fountain Valley</div>
         <div className="meta s">Supervisor</div>
       </div>
+
+      <div className="side-sec">Billing</div>
+      <button className={'snav' + (view === 'cycle' ? ' on' : '')} onClick={() => setView('cycle')}>Billing Cycle</button>
+      <button className={'snav' + (view === 'dashboard' ? ' on' : '')} onClick={() => setView('dashboard')}>Billing Dashboard</button>
+
       <div className="side-sec">Stations</div>
-      {STATIONS.map((s) => (
-        <button key={s} className={'snav' + (s === 'Insurance' ? ' on' : '')}>
-          {s}
-        </button>
+      {OTHER_STATIONS.map((s) => (
+        <button key={s} className="snav">{s}</button>
       ))}
     </aside>
   )

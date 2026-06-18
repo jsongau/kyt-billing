@@ -1,14 +1,14 @@
 import React from 'react'
 import { useClaim } from '../store.jsx'
 import { CDT, STATUS } from '../data.js'
-import { money, codesTotal, statusClass } from '../utils.js'
+import { money, codesTotal, statusClass, fmtDOS } from '../utils.js'
 
-function ClaimRow({ claim, onBuild }) {
+function ClaimRow({ claim, onBuild, dos }) {
   const submitted = claim.status !== STATUS.READY
   const needsDocs = claim.codes.some((c) => CDT[c].xray || CDT[c].narrative)
   return (
     <tr>
-      <td>06/18/2026</td>
+      <td>{dos}</td>
       <td style={{ fontWeight: 600 }}>{claim.label}</td>
       <td style={{ color: 'var(--text2)', fontSize: 12.5 }}>
         {claim.codes.map((c) => c + (CDT[c].tooth ? ' #' + CDT[c].tooth : '')).join(', ')}
@@ -69,7 +69,7 @@ export default function ReadyToBill() {
             <tr><th>DOS</th><th>Claim</th><th>Procedures</th><th className="num">Charge</th><th>Documents</th><th>Status</th><th>Action</th></tr>
           </thead>
           <tbody>
-            {state.claims.map((c) => <ClaimRow key={c.id} claim={c} onBuild={build} />)}
+            {state.claims.map((c) => <ClaimRow key={c.id} claim={c} onBuild={build} dos={fmtDOS(state.dos)} />)}
           </tbody>
         </table>
       </div>

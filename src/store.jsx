@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react'
-import { ALL_CODES, PREVENTIVE_CODES, MAJOR_CODES, STATUS, DEFAULT_COLLECTED } from './data.js'
+import { ALL_CODES, PREVENTIVE_CODES, MAJOR_CODES, STATUS, DEFAULT_COLLECTED, DOCTORS, todayISO } from './data.js'
 
 const KEY = 'kyt:billing:app:v2'
 
@@ -20,6 +20,9 @@ function freshState() {
     activeId: 'full',
     missing: [],
     collected: DEFAULT_COLLECTED, // amount collected from patient at the visit
+    provider: DOCTORS[0].name,
+    providerNpi: DOCTORS[0].npi,
+    dos: todayISO(), // date of service (YYYY-MM-DD)
   }
 }
 
@@ -41,6 +44,8 @@ export function ClaimProvider({ children }) {
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { /* ignore */ }
   }, [state])
+
+  const [view, setView] = useState('cycle') // 'cycle' | 'dashboard'
 
   const update = useCallback((patch) => setState((s) => ({ ...s, ...patch })), [])
   const go = useCallback((n) => setState((s) => (n < 1 || n > 9 || n > s.max ? s : { ...s, stage: n })), [])
@@ -74,6 +79,7 @@ export function ClaimProvider({ children }) {
 
   const value = {
     state, activeClaim, update, updateClaim, go, advance, reset, setActive, splitClaim, toast, toastMsg,
+    view, setView,
   }
   return <ClaimContext.Provider value={value}>{children}</ClaimContext.Provider>
 }
